@@ -19,12 +19,23 @@ import "react-toastify/dist/ReactToastify.css";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 
+const getBasename = () => {
+  const path = window.location.pathname;
+  if (path.includes('/public/index.php')) {
+    return path.substring(0, path.indexOf('/public/index.php') + 17);
+  }
+  if (path.includes('/public')) {
+    return path.substring(0, path.indexOf('/public') + 7);
+  }
+  return '/';
+};
+
 const router = createBrowserRouter([
   {
     path: '/',
     element: <App />,
     children: [
-      { path: '/', element: <Home /> },
+      { index: true, element: <Home /> },
       { path: '/login', element: <Login /> },
       { path: '/signup', element: <SignUp /> },
       { path: '/about-us', element: <About /> },
@@ -37,7 +48,9 @@ const router = createBrowserRouter([
       { path: '/search/:search', element: <SearchResults /> },
     ]
   }
-]);
+], {
+  basename: getBasename()
+});
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

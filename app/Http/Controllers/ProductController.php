@@ -98,7 +98,12 @@ class ProductController extends Controller
                 $products = Product::orderBy('created_at', 'desc')->take(20)->get();
                 break;
             default:
-                $products = Product::take(20)->get();
+                if (!empty($list) && (str_contains($list, ',') || is_numeric($list))) {
+                    $ids = explode(',', $list);
+                    $products = Product::whereIn('id', $ids)->get();
+                } else {
+                    $products = Product::take(20)->get();
+                }
         }
         return response()->json($products);
     }
